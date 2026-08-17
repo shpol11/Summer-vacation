@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מחולל התמונות של החופש הגדול ✨</title>
+    <!-- טעינת פונט Rubik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- טעינת Tailwind CSS לעיצוב רספונסיבי מהיר -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Rubik', 'sans-serif'],
+                    },
+                    colors: {
+                        magic: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            blue: '#3b82f6',
+                            yellow: '#fbbf24',
+                            green: '#10b981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .input-bounce:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.15);
+        }
+
+        .result-enter {
+            animation: slideDown 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+                max-height: 0;
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                max-height: 500px;
+            }
+        }
+
+        /* עיצוב פס גלילה */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex items-center justify-center font-sans text-slate-800">
+
+    <main class="glass-panel w-full max-w-2xl mx-auto rounded-3xl p-6 md:p-10 border-4 border-white relative overflow-hidden">
+        
+        <!-- כותרת -->
+        <header class="text-center mb-10">
+            <div class="inline-block bg-magic-50 text-magic-600 rounded-full px-4 py-1 text-sm font-bold mb-4 shadow-sm border border-magic-100">
+                פעילות יצירת תמונה ב-Canva
+            </div>
+            <h1 class="text-3xl md:text-4xl font-extrabold mb-3 text-slate-800">
+                מחולל התמונות <br class="md:hidden"> של החופש הגדול ✨🏖️
+            </h1>
+            <p class="text-slate-500 text-lg md:text-xl font-medium">
+                ענו על 4 השאלות וניצור לכם תיאור קסום במיוחד!
+            </p>
+        </header>
+
+        <div class="space-y-6">
+            
+            <!-- 1. דמות -->
+            <div class="bg-blue-50/50 p-5 rounded-2xl border border-blue-100">
+                <label for="charInput" class="block text-lg font-bold text-blue-900 mb-2 flex items-center gap-2">
+                    <span class="text-2xl">👤</span> 1. דמות: מי נמצא בתמונה?
+                </label>
+                <div class="bg-yellow-50 border-r-4 border-yellow-400 p-3 mb-4 rounded-xl text-sm text-yellow-800 shadow-sm leading-relaxed">
+                    <p class="font-bold text-red-500 mb-1">🔒 חשוב מאוד: לא כותבים שמות אמיתיים!</p>
+                    <p>💡 <b>טיפ:</b> רוצים שהדמות תהיה דומה לכם? תארו פרטים ברורים כמו גיל, צבע ואורך שיער, או צבע של בגד אהוב.<br>
+                    <span class="bg-yellow-200/50 px-1 rounded font-medium text-yellow-900">לדוגמה: "ילד בן 9 עם שיער חום קצר וחולצת טריקו ירוקה" או "ילדה בת 10 עם שיער שחור ארוך ושמלה אדומה".</span></p>
+                </div>
+                <input type="text" id="charInput" 
+                    class="input-bounce w-full p-4 rounded-xl border-2 border-blue-200 focus:border-blue-500 focus:outline-none transition-all text-lg placeholder-slate-400"
+                    placeholder="למשל: ילדה בת 10 עם שיער מתולתל ומשקפיים">
+            </div>
+
+            <!-- 2. פעולה -->
+            <div class="bg-green-50/50 p-5 rounded-2xl border border-green-100">
+                <label for="actionInput" class="block text-lg font-bold text-green-900 mb-2 flex items-center gap-2">
+                    <span class="text-2xl">🏃‍♂️</span> 2. פעולה: מה הדמות עושה?
+                </label>
+                <input type="text" id="actionInput" 
+                    class="input-bounce w-full p-4 rounded-xl border-2 border-green-200 focus:border-green-500 focus:outline-none transition-all text-lg placeholder-slate-400"
+                    placeholder="למשל: אוכלת גלידה ענקית או בונה ארמון חול">
+            </div>
+
+            <!-- 3. סביבה -->
+            <div class="bg-purple-50/50 p-5 rounded-2xl border border-purple-100">
+                <label for="locationInput" class="block text-lg font-bold text-purple-900 mb-2 flex items-center gap-2">
+                    <span class="text-2xl">📍</span> 3. סביבה: איפה זה קורה?
+                </label>
+                <input type="text" id="locationInput" 
+                    class="input-bounce w-full p-4 rounded-xl border-2 border-purple-200 focus:border-purple-500 focus:outline-none transition-all text-lg placeholder-slate-400"
+                    placeholder="למשל: בחוף ים בזמן השקיעה">
+            </div>
+
+            <!-- 4. סגנון -->
+            <div class="bg-rose-50/50 p-5 rounded-2xl border border-rose-100">
+                <label for="styleInput" class="block text-lg font-bold text-rose-900 mb-2 flex items-center gap-2">
+                    <span class="text-2xl">🎨</span> 4. סגנון: איך התמונה תיראה?
+                </label>
+                <div class="relative">
+                    <select id="styleInput" 
+                        class="input-bounce appearance-none w-full p-4 pl-10 rounded-xl border-2 border-rose-200 focus:border-rose-500 focus:outline-none transition-all text-lg bg-white font-medium cursor-pointer">
+                        <option value="אנימציה תלת-ממדית">אנימציה תלת-ממדית (כמו בסרטים!)</option>
+                        <option value="ציור צבעי מים עדין">ציור צבעי מים עדין וקסום</option>
+                        <option value="סגנון קומיקס צבעוני">סגנון קומיקס צבעוני ומגניב</option>
+                        <option value="צילום אמיתי ומואר">צילום אמיתי ומואר</option>
+                        <option value="אמנות פיקסלים של פעם">משחק מחשב של פעם (פיקסלים)</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center px-4 text-rose-500">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- כפתור יצירה -->
+            <button onclick="generatePrompt()" 
+                class="w-full bg-gradient-to-r from-magic-500 to-pink-500 hover:from-magic-600 hover:to-pink-600 text-white font-bold text-xl md:text-2xl py-5 rounded-2xl shadow-lg shadow-pink-200 transform transition hover:-translate-y-1 hover:shadow-xl flex items-center justify-center gap-3">
+                <span>צרו לי פרומפט!</span> 🚀
+            </button>
+        </div>
+
+        <!-- אזור התוצאה (מוסתר כברירת מחדל) -->
+        <div id="resultArea" class="hidden mt-8 opacity-0">
+            <div class="bg-slate-900 p-6 rounded-3xl relative shadow-2xl overflow-hidden border-4 border-slate-800">
+                
+                <!-- רקע כוכבים דקורטיבי -->
+                <div class="absolute top-0 right-0 p-4 opacity-20 pointer-events-none text-4xl">✨</div>
+                
+                <h3 class="text-white font-bold text-xl mb-2 text-center">
+                    הנה הפרומפט המוכן שלכם! 🎉
+                </h3>
+                <p class="text-magic-yellow text-center font-medium text-base md:text-lg mb-4">
+                    קראו את הפרומפט ובדקו אותו! תוכלו לערוך ולתקן ממש כאן בתוך התיבה, או לשנות את התשובות שלכם למעלה וליצור פרומפט חדש 👇
+                </p>
+                
+                <div class="mb-6">
+                    <!-- הפכנו את הפסקאות לתיבת טקסט הניתנת לעריכה -->
+                    <textarea id="promptText" 
+                        class="w-full bg-slate-800 text-magic-yellow font-medium text-lg md:text-xl text-right p-4 rounded-xl border-2 border-slate-700 focus:border-blue-500 focus:outline-none transition-all resize-y min-h-[130px] shadow-inner leading-relaxed"
+                        dir="rtl"
+                        oninput="updateCharCount()"></textarea>
+                    
+                    <!-- אזור חיווי ומד תווים -->
+                    <div class="flex justify-between items-center mt-2 px-1">
+                        <span id="charCount" class="text-sm font-bold text-slate-300 transition-colors"></span>
+                        <button onclick="scrollToTop()" class="text-sm text-blue-300 hover:text-blue-100 underline transition-colors">
+                            לשנות את התשובות ⬆️
+                        </button>
+                    </div>
+                </div>
+
+                <p class="text-white text-center font-medium text-sm md:text-base mb-4 bg-white/10 p-3 rounded-xl border border-white/20 shadow-sm leading-relaxed">
+                    מיד לאחר העתקת הפרומפט הדביקו אותו ב'אלמנטים' בקנבה לפי ההנחיות המופיעות באתר הפעילות.
+                </p>
+
+                <button id="copyBtn" onclick="copyToClipboard()" 
+                    class="w-full bg-magic-green hover:bg-emerald-500 text-white font-bold py-4 rounded-xl transition-colors flex items-center justify-center gap-2 text-lg shadow-lg">
+                    <span id="copyIcon">📋</span>
+                    <span id="copyText">העתקת הפרומפט לקנבה</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function generatePrompt() {
+            // שאיבת הנתונים מהשדות או הצבת ברירת מחדל בעברית
+            const character = document.getElementById('charInput').value.trim() || 'ילד שמח';
+            const action = document.getElementById('actionInput').value.trim() || 'נהנה מהחופש הגדול';
+            const location = document.getElementById('locationInput').value.trim() || 'במקום יפהפה בחוץ';
+            const style = document.getElementById('styleInput').value;
+
+            // בניית הפרומפט הסופי בעברית. משפט טבעי וברור שהתלמיד יכול לקרוא.
+            const finalPrompt = `תמונה של ${character}, ${action}, ${location}. סגנון: ${style}. תמונה צבעונית, מוארת ואיכותית.`;
+
+            // הצגת הפרומפט בתוך תיבת העריכה
+            document.getElementById('promptText').value = finalPrompt;
+            
+            // עדכון ספירת התווים ההתחלתית
+            updateCharCount();
+            
+            // חשיפת אזור התוצאה עם אנימציה
+            const resultArea = document.getElementById('resultArea');
+            resultArea.classList.remove('hidden');
+            resultArea.classList.add('result-enter');
+            
+            // גלילה חלקה למטה
+            setTimeout(() => {
+                resultArea.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            }, 100);
+
+            // איפוס כפתור ההעתקה במקרה שנוצר פרומפט חדש
+            resetCopyButton();
+        }
+
+        function updateCharCount() {
+            const textarea = document.getElementById('promptText');
+            const count = textarea.value.length;
+            const counterElement = document.getElementById('charCount');
+            const maxLength = 250;
+            
+            counterElement.innerText = `${count} / ${maxLength} תווים`;
+            
+            if (count > maxLength) {
+                counterElement.classList.remove('text-emerald-400', 'text-slate-300');
+                counterElement.classList.add('text-rose-400');
+                counterElement.innerText += ' ⚠️ חורג מההגבלה של קנבה!';
+            } else {
+                counterElement.classList.remove('text-rose-400', 'text-slate-300');
+                counterElement.classList.add('text-emerald-400');
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('charInput').focus();
+            }, 500);
+        }
+
+        function copyToClipboard() {
+            // שאיבת הטקסט מה-value של ה-textarea
+            const textToCopy = document.getElementById('promptText').value;
+            
+            // שימוש ב-execCommand לתאימות מקסימלית (כולל iframe)
+            const textArea = document.createElement("textarea");
+            textArea.value = textToCopy;
+            
+            // הסתרת הטקסטאריה מהמסך
+            textArea.style.position = "fixed";
+            textArea.style.top = "-999px";
+            textArea.style.left = "-999px";
+            
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showSuccessCopy();
+                } else {
+                    showErrorCopy();
+                }
+            } catch (err) {
+                showErrorCopy();
+            }
+            
+            document.body.removeChild(textArea);
+        }
+
+        function showSuccessCopy() {
+            const btn = document.getElementById('copyBtn');
+            const icon = document.getElementById('copyIcon');
+            const text = document.getElementById('copyText');
+            
+            btn.classList.remove('bg-magic-green', 'hover:bg-emerald-500');
+            btn.classList.add('bg-blue-600', 'hover:bg-blue-700');
+            
+            icon.innerText = '✅';
+            text.innerText = 'הועתק בהצלחה! אפשר להדביק בקנבה';
+            
+            // החזרה למצב רגיל אחרי 3 שניות
+            setTimeout(resetCopyButton, 3000);
+        }
+
+        function showErrorCopy() {
+            const text = document.getElementById('copyText');
+            text.innerText = 'שגיאה בהעתקה, אנא העתיקו ידנית';
+        }
+
+        function resetCopyButton() {
+            const btn = document.getElementById('copyBtn');
+            const icon = document.getElementById('copyIcon');
+            const text = document.getElementById('copyText');
+            
+            btn.classList.add('bg-magic-green', 'hover:bg-emerald-500');
+            btn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+            
+            icon.innerText = '📋';
+            text.innerText = 'העתקת הפרומפט לקנבה';
+        }
+    </script>
+</body>
+</html>
